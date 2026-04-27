@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nexa — Digital Growth Agency</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #0d0d0d;
+      --cream:  #f5f0e8;
+      --gold:   #c9a84c;
+      --rust:   #c45c3a;
+      --sage:   #4a6741;
+      --off:    #faf7f2;
+      --mid:    #7a7060;
+      --line:   rgba(13,13,13,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 5vw;
+      background: rgba(245,240,232,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 900; letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--mid);
+      font-size: 0.88rem; font-weight: 500; letter-spacing: 0.04em;
+      text-transform: uppercase; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      background: var(--ink); color: var(--cream);
+      padding: 0.55rem 1.4rem; border-radius: 2rem;
+      font-size: 0.85rem; font-weight: 500; text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+    .nav-cta:hover { background: var(--rust); transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: grid; place-items: center;
+      padding: 10rem 5vw 6rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 30%, rgba(201,168,76,0.13) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 10% 80%, rgba(196,92,58,0.09) 0%, transparent 60%);
+    }
+    .hero-grain {
+      position: absolute; inset: 0; z-index: 0; opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 1100px; width: 100%; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1.6rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 28px; height: 1px; background: var(--gold);
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 900; line-height: 1.03;
+      letter-spacing: -0.03em;
+      max-width: 900px;
+    }
+    h1 em { font-style: italic; color: var(--rust); }
+    .hero-sub {
+      margin-top: 2rem; max-width: 520px;
+      font-size: 1.1rem; color: var(--mid); line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; margin-top: 3rem; flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--ink); color: var(--cream);
+      padding: 0.85rem 2.2rem; border-radius: 2rem;
+      font-size: 0.95rem; font-weight: 500; text-decoration: none;
+      transition: background .2s, transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(13,13,13,0.18);
+    }
+    .btn-primary:hover { background: var(--rust); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(196,92,58,0.3); }
+    .btn-outline {
+      border: 1.5px solid var(--ink); color: var(--ink);
+      padding: 0.85rem 2.2rem; border-radius: 2rem;
+      font-size: 0.95rem; font-weight: 500; text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--cream); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 5rem;
+      padding-top: 2.5rem; border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem; font-weight: 900; line-height: 1;
+    }
+    .stat-num span { color: var(--gold); }
+    .stat-label { font-size: 0.82rem; color: var(--mid); margin-top: 0.3rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* ─── MARQUEE ─── */
+    .marquee-wrap {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--ink); color: var(--cream);
+      overflow: hidden; padding: 1rem 0;
+    }
+    .marquee-track {
+      display: flex; width: max-content;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-track span {
+      white-space: nowrap; padding: 0 2.5rem;
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: rgba(245,240,232,0.7);
+    }
+    .marquee-track span b { color: var(--gold); font-weight: 500; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ─── SERVICES ─── */
+    #services { padding: 8rem 5vw; background: var(--off); }
+    .section-label {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold);
+      display: flex; align-items: center; gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+    .section-label::after {
+      content: ''; flex: 1; max-width: 40px;
+      height: 1px; background: var(--gold);
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900; letter-spacing: -0.02em;
+      max-width: 600px; line-height: 1.15;
+    }
+    .section-title em { font-style: italic; color: var(--rust); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5px; margin-top: 4rem;
+      background: var(--line); border: 1px solid var(--line);
+    }
+    .service-card {
+      background: var(--off); padding: 2.6rem 2.2rem;
+      position: relative; overflow: hidden;
+      transition: background .3s;
+      cursor: default;
+    }
+    .service-card::before {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0; height: 3px;
+      background: var(--gold); transform: scaleX(0);
+      transform-origin: left; transition: transform .35s ease;
+    }
+    .service-card:hover { background: var(--cream); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem; font-weight: 900;
+      color: rgba(13,13,13,0.06); line-height: 1;
+      margin-bottom: 1.2rem;
+    }
+    .service-icon {
+      font-size: 1.8rem; margin-bottom: 1.2rem;
+      display: block;
+    }
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    .service-desc { font-size: 0.9rem; color: var(--mid); line-height: 1.7; }
+    .service-tags {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      margin-top: 1.4rem;
+    }
+    .service-tags span {
+      background: rgba(13,13,13,0.06); color: var(--mid);
+      font-size: 0.72rem; padding: 0.25rem 0.7rem; border-radius: 1rem;
+      font-weight: 500; letter-spacing: 0.03em;
+    }
+
+    /* ─── WHY US ─── */
+    #why { padding: 8rem 5vw; }
+    .why-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: center; max-width: 1100px; margin: 0 auto;
+    }
+    .why-visual {
+      position: relative; aspect-ratio: 4/5;
+    }
+    .why-card-big {
+      position: absolute; inset: 0;
+      background: var(--ink); border-radius: 1.2rem;
+      display: grid; place-items: center;
+      overflow: hidden;
+    }
+    .why-card-big::after {
+      content: 'NEXA';
+      font-family: 'Playfair Display', serif;
+      font-size: 7rem; font-weight: 900; color: rgba(255,255,255,0.05);
+      position: absolute; bottom: -1rem; right: 1rem;
+      line-height: 1;
+    }
+    .why-center-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-style: italic;
+      color: var(--cream); text-align: center;
+      line-height: 1.5; padding: 2rem; position: relative; z-index: 1;
+    }
+    .why-center-text b { color: var(--gold); font-style: normal; display: block; font-size: 3rem; margin-bottom: 0.5rem; }
+    .why-badge {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      width: 120px; height: 120px;
+      background: var(--gold); border-radius: 50%;
+      display: grid; place-items: center; text-align: center;
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; line-height: 1.4;
+      box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+    }
+    .pillars { display: flex; flex-direction: column; gap: 2rem; margin-top: 3rem; }
+    .pillar { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .pillar-dot {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--cream); border: 1.5px solid var(--line);
+      display: grid; place-items: center; flex-shrink: 0;
+      font-size: 1rem;
+    }
+    .pillar-name { font-weight: 600; margin-bottom: 0.25rem; font-size: 0.95rem; }
+    .pillar-text { font-size: 0.88rem; color: var(--mid); line-height: 1.6; }
+
+    /* ─── PROCESS ─── */
+    #process { padding: 8rem 5vw; background: var(--ink); color: var(--cream); }
+    #process .section-label { color: var(--gold); }
+    #process .section-title { color: var(--cream); }
+    .steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem; margin-top: 4rem; position: relative;
+    }
+    .step { position: relative; padding-top: 1.5rem; }
+    .step::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: rgba(245,240,232,0.12);
+    }
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 900; color: var(--gold);
+      margin-bottom: 1rem; line-height: 1;
+    }
+    .step-name { font-weight: 600; font-size: 1rem; margin-bottom: 0.6rem; }
+    .step-desc { font-size: 0.88rem; color: rgba(245,240,232,0.55); line-height: 1.65; }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials { padding: 8rem 5vw; background: var(--off); }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem; margin-top: 4rem;
+    }
+    .testi-card {
+      background: var(--cream); border: 1px solid var(--line);
+      border-radius: 1rem; padding: 2.2rem;
+      position: relative; overflow: hidden;
+    }
+    .testi-card::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem; font-weight: 900; color: rgba(201,168,76,0.12);
+      position: absolute; top: -1.5rem; left: 1.2rem; line-height: 1;
+    }
+    .testi-text { font-size: 0.95rem; line-height: 1.75; color: var(--mid); position: relative; }
+    .testi-author { margin-top: 1.6rem; display: flex; align-items: center; gap: 0.9rem; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-weight: 700; font-size: 0.9rem; color: var(--cream);
+      flex-shrink: 0;
+    }
+    .testi-name { font-weight: 600; font-size: 0.9rem; }
+    .testi-role { font-size: 0.78rem; color: var(--mid); margin-top: 0.1rem; }
+
+    /* ─── CTA ─── */
+    #contact { padding: 8rem 5vw; }
+    .cta-inner {
+      background: var(--ink); border-radius: 1.5rem;
+      padding: 6rem 5vw; text-align: center;
+      position: relative; overflow: hidden;
+      max-width: 900px; margin: 0 auto;
+    }
+    .cta-inner::before {
+      content: '';
+      position: absolute; top: -50%; left: -20%; width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 900; color: var(--cream);
+      letter-spacing: -0.03em; position: relative; z-index: 1;
+    }
+    .cta-title em { font-style: italic; color: var(--gold); }
+    .cta-sub {
+      color: rgba(245,240,232,0.55); font-size: 1.05rem;
+      margin: 1.2rem auto 0; max-width: 480px; line-height: 1.65;
+      position: relative; z-index: 1;
+    }
+    .cta-form {
+      display: flex; gap: 0.8rem; justify-content: center;
+      margin-top: 2.5rem; flex-wrap: wrap;
+      position: relative; z-index: 1;
+    }
+    .cta-form input {
+      background: rgba(245,240,232,0.1); border: 1px solid rgba(245,240,232,0.2);
+      color: var(--cream); border-radius: 2rem;
+      padding: 0.85rem 1.6rem; font-size: 0.95rem;
+      font-family: inherit; outline: none; width: 280px;
+    }
+    .cta-form input::placeholder { color: rgba(245,240,232,0.4); }
+    .cta-form input:focus { border-color: var(--gold); }
+    .cta-form button {
+      background: var(--gold); color: var(--ink);
+      border: none; border-radius: 2rem;
+      padding: 0.85rem 2rem; font-size: 0.95rem; font-weight: 600;
+      font-family: inherit; cursor: pointer; transition: opacity .2s, transform .2s;
+    }
+    .cta-form button:hover { opacity: 0.88; transform: translateY(-2px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2.5rem 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 900;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-copy { font-size: 0.82rem; color: var(--mid); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      font-size: 0.82rem; color: var(--mid); text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--ink); }
+
+    /* ─── ANIMATIONS ─── */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .why-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .why-visual { aspect-ratio: 16/9; }
+      .why-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Nexa<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in touch</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow reveal">Digital Growth Agency</div>
+    <h1 class="reveal">Words that <em>sell.</em><br>Strategies that scale.</h1>
+    <p class="hero-sub reveal">Nexa crafts compelling content, sharpens your brand voice, and drives measurable growth across every digital channel.</p>
+    <div class="hero-actions reveal">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="#contact" class="btn-outline">Start a Project</a>
+    </div>
+    <div class="hero-stats reveal">
+      <div>
+        <div class="stat-num">120<span>+</span></div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div>
+        <div class="stat-num">3<span>M+</span></div>
+        <div class="stat-label">Words Published</div>
+      </div>
+      <div>
+        <div class="stat-num">98<span>%</span></div>
+        <div class="stat-label">Satisfaction Rate</div>
+      </div>
+      <div>
+        <div class="stat-num">5<span>★</span></div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Content Writing <b>✦</b></span><span>Copywriting <b>✦</b></span><span>Social Media Management <b>✦</b></span><span>SEO Optimization <b>✦</b></span><span>Digital Marketing <b>✦</b></span><span>Brand Voice <b>✦</b></span><span>Landing Pages <b>✦</b></span><span>Blog Writing <b>✦</b></span><span>Content Strategy <b>✦</b></span><span>Lead Generation <b>✦</b></span>
+    <span>Content Writing <b>✦</b></span><span>Copywriting <b>✦</b></span><span>Social Media Management <b>✦</b></span><span>SEO Optimization <b>✦</b></span><span>Digital Marketing <b>✦</b></span><span>Brand Voice <b>✦</b></span><span>Landing Pages <b>✦</b></span><span>Blog Writing <b>✦</b></span><span>Content Strategy <b>✦</b></span><span>Lead Generation <b>✦</b></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label reveal">What We Do</div>
+  <h2 class="section-title reveal">Every service your brand <em>needs</em> to grow</h2>
+
+  <div class="services-grid reveal">
+
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <span class="service-icon">✍️</span>
+      <div class="service-name">Content Writing</div>
+      <p class="service-desc">Thoughtful, research-backed content that educates your audience and builds lasting authority in your niche.</p>
+      <div class="service-tags">
+        <span>Blog Posts</span><span>Website Copy</span><span>Landing Pages</span><span>Articles</span><span>Product Descriptions</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <span class="service-icon">🎯</span>
+      <div class="service-name">Copywriting</div>
+      <p class="service-desc">Persuasive, conversion-focused copy that moves readers to act — from the headline to the final CTA.</p>
+      <div class="service-tags">
+        <span>Ad Copy</span><span>Sales Pages</span><span>Email Sequences</span><span>Headlines</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <span class="service-icon">📱</span>
+      <div class="service-name">Social Media Management</div>
+      <p class="service-desc">Consistent, engaging presence across platforms that builds community and grows your following organically.</p>
+      <div class="service-tags">
+        <span>Instagram</span><span>LinkedIn</span><span>Twitter/X</span><span>TikTok</span><span>Facebook</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <span class="service-icon">🔍</span>
+      <div class="service-name">SEO</div>
+      <p class="service-desc">Data-driven search strategies that push your brand to page one and keep it there for the long term.</p>
+      <div class="service-tags">
+        <span>On-Page SEO</span><span>Keyword Research</span><span>Technical SEO</span><span>Link Building</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <span class="service-icon">📈</span>
+      <div class="service-name">Digital Marketing</div>
+      <p class="service-desc">Full-funnel marketing strategies that attract, nurture, and convert your ideal customers at scale.</p>
+      <div class="service-tags">
+        <span>Email Marketing</span><span>Paid Ads</span><span>Funnel Strategy</span><span>Analytics</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="why-inner">
+    <div>
+      <div class="section-label reveal">Why Nexa</div>
+      <h2 class="section-title reveal">We don't just write — we <em>grow</em> brands</h2>
+      <p class="reveal" style="color:var(--mid);font-size:0.95rem;line-height:1.75;margin-top:1.2rem;max-width:460px;">Nexa is a results-first agency. Every piece of content, every post, every strategy is built around one goal: measurable growth for your business.</p>
+      <div class="pillars reveal">
+        <div class="pillar">
+          <div class="pillar-dot">🎯</div>
+          <div>
+            <div class="pillar-name">Strategy-Led</div>
+            <p class="pillar-text">No guesswork. Every deliverable is backed by research, data, and clear business goals.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-dot">⚡</div>
+          <div>
+            <div class="pillar-name">Fast Turnaround</div>
+            <p class="pillar-text">We respect your deadlines. Reliable delivery, every time — without sacrificing quality.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-dot">🤝</div>
+          <div>
+            <div class="pillar-name">True Partnership</div>
+            <p class="pillar-text">We work as an extension of your team — not just a vendor, but a growth partner invested in your success.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal">
+      <div class="why-card-big">
+        <div class="why-center-text">
+          <b>Nexa.</b>
+          Where strategy meets creativity.
+        </div>
+      </div>
+      <div class="why-badge">5★<br>Rated<br>Agency</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label reveal">How We Work</div>
+    <h2 class="section-title reveal">A proven process,<br><em>every time</em></h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-name">Discovery Call</div>
+        <p class="step-desc">We learn your brand, audience, goals, and competitive landscape inside out before writing a single word.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-name">Strategy & Planning</div>
+        <p class="step-desc">A custom content and marketing roadmap aligned with your business objectives and growth targets.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div class="step-name">Creation & Execution</div>
+        <p class="step-desc">Our expert team crafts, reviews, and refines every deliverable until it meets our high standards.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <div class="step-name">Review & Revise</div>
+        <p class="step-desc">You get revision rounds to ensure everything aligns perfectly with your voice and vision.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">05</div>
+        <div class="step-name">Publish & Track</div>
+        <p class="step-desc">We go live and monitor performance, adjusting based on real data to maximize results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label reveal">Client Love</div>
+  <h2 class="section-title reveal">Brands that trust <em>Nexa</em></h2>
+  <div class="testi-grid reveal">
+    <div class="testi-card">
+      <p class="testi-text">Nexa transformed our blog from an afterthought into our top lead-generation channel. Organic traffic is up 340% in six months.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:var(--rust);">SA</div>
+        <div>
+          <div class="testi-name">Sarah Al-Hassan</div>
+          <div class="testi-role">CEO, Bloom Skincare</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-text">The copywriting team at Nexa wrote our entire SaaS launch campaign. Conversion rate doubled compared to our previous launch. Incredible.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:var(--sage);">MK</div>
+        <div>
+          <div class="testi-name">Marcus King</div>
+          <div class="testi-role">Founder, Luma Analytics</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-text">Their social media management is next-level. Our Instagram went from 800 to 22k followers in under a year. Consistent, on-brand, and engaging.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:var(--gold);">FZ</div>
+        <div>
+          <div class="testi-name">Fatima Zaidi</div>
+          <div class="testi-role">Brand Manager, Zest Foods</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / CTA -->
+<section id="contact">
+  <div class="cta-inner reveal">
+    <h2 class="cta-title">Ready to grow with <em>Nexa?</em></h2>
+    <p class="cta-sub">Drop your email and we'll get back to you within 24 hours to discuss your project.</p>
+    <div class="cta-form">
+      <input type="email" placeholder="your@email.com" />
+      <button type="button" onclick="handleSubmit(this)">Let's Talk →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Nexa<span>.</span></div>
+  <div class="footer-copy">© 2025 Nexa Agency. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#why">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Trigger hero reveals immediately
+  document.querySelectorAll('#hero .reveal').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), 200 + i * 120);
+  });
+
+  // CTA form
+  function handleSubmit(btn) {
+    const input = btn.previousElementSibling;
+    if (!input.value || !input.value.includes('@')) {
+      input.style.borderColor = 'var(--rust)';
+      setTimeout(() => input.style.borderColor = '', 1500);
+      return;
+    }
+    btn.textContent = '✓ We\'ll be in touch!';
+    btn.style.background = 'var(--sage)';
+    btn.style.color = 'var(--cream)';
+    input.value = '';
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
